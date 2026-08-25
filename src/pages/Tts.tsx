@@ -24,11 +24,15 @@ const VOICES: Record<Lang, Voice[]> = {
     { id: "en-US-AriaNeural", name: "Aria", gender: "여", tag: "명료·광고·내레이션" },
     { id: "en-US-GuyNeural", name: "Guy", gender: "남", tag: "스탠다드·뉴스" },
   ],
+  // ⚠️ **대만(번체) 기준이다.** 본토(zh-CN 晓晓·云希 등)를 쓰면 억양도 어휘도 달라
+  //    대만 시청자에게 바로 티가 난다. 우리 타겟은 대만이라 zh-TW 만 둔다.
+  //    Edge TTS 가 주는 대만 목소리는 이 셋이 전부다(2026-08-25 목록 확인).
+  //    ⚠️ 여기만 고치면 안 된다 — api/tts.ts 의 ALLOWED_VOICES 도 같이 고쳐야
+  //       서버가 400 invalid voice 로 막지 않는다.
   zh: [
-    { id: "zh-CN-XiaoxiaoNeural", name: "晓晓 (Xiaoxiao)", gender: "여", tag: "표준·만능" },
-    { id: "zh-CN-XiaoyiNeural", name: "晓伊 (Xiaoyi)", gender: "여", tag: "밝고 어린 톤" },
-    { id: "zh-CN-YunxiNeural", name: "云希 (Yunxi)", gender: "남", tag: "젊고 자연스러움" },
-    { id: "zh-CN-YunyangNeural", name: "云扬 (Yunyang)", gender: "남", tag: "뉴스·내레이션" },
+    { id: "zh-TW-HsiaoChenNeural", name: "曉臻 (HsiaoChen)", gender: "여", tag: "표준·만능" },
+    { id: "zh-TW-HsiaoYuNeural", name: "曉雨 (HsiaoYu)", gender: "여", tag: "밝고 어린 톤" },
+    { id: "zh-TW-YunJheNeural", name: "雲哲 (YunJhe)", gender: "남", tag: "뉴스·내레이션" },
   ],
 };
 
@@ -49,9 +53,10 @@ const LANG_META: Record<Lang, { emoji: string; label: string; sample: string }> 
     sample: "Hey there! Welcome to Shorts Hub. Let's make something amazing today.",
   },
   zh: {
-    emoji: "🇨🇳",
-    label: "중국어",
-    sample: "大家好，欢迎来到短视频工作室。今天也要加油哦！",
+    emoji: "🇹🇼",
+    label: "중국어(대만)",
+    // 번체 + 대만 어휘. 본토식이면 短视频/哦 인데 대만은 短影音/喔 를 쓴다.
+    sample: "大家好，歡迎來到短影音工作室。今天也要加油喔！",
   },
 };
 

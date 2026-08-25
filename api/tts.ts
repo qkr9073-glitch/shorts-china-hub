@@ -69,11 +69,13 @@ const ALLOWED_VOICES = new Set([
   "en-US-JennyNeural",
   "en-US-GuyNeural",
   "en-US-AriaNeural",
-  // 중국어 (Mandarin)
-  "zh-CN-XiaoxiaoNeural",
-  "zh-CN-YunxiNeural",
-  "zh-CN-YunyangNeural",
-  "zh-CN-XiaoyiNeural",
+  // 중국어 — **대만(zh-TW)만 둔다.** 우리 타겟이 대만이라 본토(zh-CN) 목소리는 뺐다.
+  // 억양·어휘가 달라 대만 시청자에게 바로 티가 난다.
+  // ⚠️ 화면 목록(src/pages/Tts.tsx)과 **짝이 맞아야 한다.** 한쪽만 고치면
+  //    사용자는 목소리를 고를 수 있는데 여기서 400 invalid voice 로 막힌다.
+  "zh-TW-HsiaoChenNeural",
+  "zh-TW-HsiaoYuNeural",
+  "zh-TW-YunJheNeural",
 ]);
 
 const MAX_CHARS = 2000;

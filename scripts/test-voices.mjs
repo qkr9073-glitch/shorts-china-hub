@@ -13,10 +13,10 @@ const VOICES = [
   { lang: "영어", id: "en-US-GuyNeural", sample: "Hello, this is a test." },
   { lang: "영어", id: "en-US-AriaNeural", sample: "Hello, this is a test." },
   { lang: "영어", id: "en-US-DavisNeural", sample: "Hello, this is a test." },
-  { lang: "중국어", id: "zh-CN-XiaoxiaoNeural", sample: "你好，这是一个测试。" },
-  { lang: "중국어", id: "zh-CN-YunxiNeural", sample: "你好，这是一个测试。" },
-  { lang: "중국어", id: "zh-CN-YunyangNeural", sample: "你好，这是一个测试。" },
-  { lang: "중국어", id: "zh-CN-XiaoyiNeural", sample: "你好，这是一个测试。" },
+  // 대만(zh-TW)만 테스트한다 — 본토(zh-CN)는 우리가 안 쓴다. 예문도 번체로 둔다.
+  { lang: "중국어(대만)", id: "zh-TW-HsiaoChenNeural", sample: "你好，這是一個測試。" },
+  { lang: "중국어(대만)", id: "zh-TW-HsiaoYuNeural", sample: "你好，這是一個測試。" },
+  { lang: "중국어(대만)", id: "zh-TW-YunJheNeural", sample: "你好，這是一個測試。" },
 ];
 
 async function testVoice(v) {

@@ -1,0 +1,4 @@
+# 검색엔진 색인 안 함 — 페이지의 noindex(메타·X-Robots-Tag)로 막는다.
+# 여기서 Disallow 하면 구글이 noindex 를 못 읽어 이미 색인된 주소가 남으므로 일부러 열어 둔다.
+User-agent: *
+Allow: /
